@@ -161,7 +161,7 @@ let cur=-1,tm;
 const PP=[...document.querySelectorAll('#paint path')],COL=['#f6c945','#e8573f','#2f6fd0','#fff3b0','#4aa89a','#e58cb0'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paint(i){if(RM)return;const p=PP[i%3],l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.stroke=COL[i%6];p.style.opacity=.6;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1),opacity 2.6s 1.4s';p.style.strokeDashoffset=0;p.style.opacity=0}
-$('#hl').href='https://www.youtube.com/watch?v=DfkiyhEF_vY';
+$('#hl').href='https://www.youtube.com/results?search_query=PSG+vs+Arsenal+Champions+League+final+2026+highlights';
 document.querySelectorAll('.card').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--i',i)));
 function go(i){cur=i;const d=secs[i].dataset,mob=innerWidth<=860||innerHeight<=540,hero=d.hero!=null;
  stage.classList.toggle('big',mob&&hero);
@@ -188,6 +188,12 @@ Promise.all(Object.values(ST).map(s=>s.img.decode().catch(()=>0))).then(()=>{Obj
 
 /* ---------- Vocabulary ---------- */
 const V=[
+['tramway','a system of trams running on rails in a city','Paris is expanding its tramway.'],
+['revenue','money earned by a business or country','Tourism brings high revenue.'],
+['impeccable','perfect, with no mistakes or faults','The service at the hotel was impeccable.'],
+['swindle','to cheat someone out of money by lying or tricking them','Some sellers try to swindle tourists.'],
+['impenetrable cliques','groups of friends so closed that outsiders cannot join them','The impenetrable cliques made it hard to make friends.'],
+['chuggers','charity fundraisers who stop people on the street (slang)','Chuggers often approach tourists.'],
 ['budget-friendly','not costly; good for people who want to save money','Paris is a budget-friendly choice.'],
 ['commuting','travelling regularly between home and work or school','Daily commuting is expensive in London.'],
 ['consumer goods','products people buy for everyday use','Consumer goods are cheaper in London.'],
@@ -203,9 +209,7 @@ const V=[
 ['crowning','officially making someone the winner or champion','The win was crowning Paris champions.'],
 ['capacity','the amount that something can hold or carry','London has bigger transport capacity.'],
 ['efficiency','working well without wasting time or effort','Paris makes up for it with efficiency.'],
-['tramway','a system of trams running on rails in a city','Paris is expanding its tramway.'],
 ['destination','a place people travel to','Paris is a top tourist destination.'],
-['revenue','money earned by a business or country','Tourism brings high revenue.'],
 ['stretch their money','make money last longer','Travelers can stretch their money in Paris.'],
 ['rule of thumb','a simple guide that is usually true','As a rule of thumb, plan 4 to 5 days.'],
 ['highlights','the best or most important parts','See the highlights of the city.'],
@@ -214,7 +218,6 @@ const V=[
 ['cliques','small, close groups of friends that keep others out','Londoners can form cliques.'],
 ['pickpockets','thieves who steal from pockets and bags in crowds','Watch out for pickpockets.'],
 ['solicitors','people who ask for money or support','Street charity solicitors can be pushy.'],
-['chuggers','charity fundraisers who stop people on the street (slang)','Chuggers often approach tourists.'],
 ['maritime climate','mild weather caused by being near the sea','London has a maritime climate.'],
 ['sweet spot','the best point or time for something','Autumn is the sweet spot.'],
 ['crisp','cool, fresh and dry (about weather)','The autumn air is crisp.'],
