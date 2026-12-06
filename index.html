@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3b2a14">
+<title>London vs Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="images/sky.webp"><link rel="preload" as="image" href="images/clouds.webp"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗼%3C/text%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:ital,wght@1,600&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--gold:linear-gradient(135deg,#f6e27a,#b8861b 45%,#f3d77b 70%,#9c6d12);--ink:#1c140c;--pf:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'IM Fell English',Georgia,serif;color:var(--ink);background:#2a5ca8}
+body::after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(20,12,4,.2)),linear-gradient(rgba(255,240,205,.04),rgba(255,240,205,.04)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#stage{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:height 1s}
+.s{position:absolute;left:0;top:0;width:300px;transition:transform 1.6s cubic-bezier(.7,-.15,.25,1.15),opacity .9s}
+.s img{width:100%;display:block;filter:saturate(1.12) contrast(1.06) drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:fl 5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-12px) rotate(1.5deg)}}
+main{position:relative;z-index:5}
+.scene{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12vh 0 18vh}
+#hero{flex-direction:column;text-align:center;color:#fff;padding:0}
+#hero h1{font:900 clamp(2.4rem,6vw,5.4rem)/1 var(--pf);margin:0;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#hero h1 i{display:block;font:italic 600 .35em 'Cormorant Garamond',serif;color:#f6e27a;margin:.2em 0}
+#hero p{font:1.1rem 'Special Elite','Courier New',monospace;text-shadow:0 2px 8px #000;margin-top:1.4em;animation:fl 1.4s infinite alternate}
+.frame{position:relative;width:min(43.75rem,50vw,calc(100vh*.827));aspect-ratio:903/1092;--rot:0deg;opacity:0;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45));transform:translateY(90px) scale(.9) rotate(-2deg);transition:opacity .9s,transform 1.4s cubic-bezier(.2,1.25,.3,1)}
+[data-pos=l]{justify-content:flex-start;padding-left:3vw}[data-pos=r]{justify-content:flex-end;padding-right:3vw}
+[data-pos=l] .frame{--rot:-1.5deg;transform:translateX(-125%) rotate(-12deg)}[data-pos=r] .frame{--rot:1.5deg;transform:translateX(125%) rotate(12deg)}
+.on .frame{opacity:1;transform:rotate(var(--rot))}
+.frame::before{content:"";position:absolute;inset:6% 10% 6% 12%;background:radial-gradient(circle at 18% 14%,rgba(160,110,40,.1),transparent 40%),radial-gradient(circle at 86% 92%,rgba(130,80,30,.12),transparent 45%),#fbf1d6;box-shadow:inset 0 0 30px rgba(150,110,40,.2)}
+.card{position:relative;z-index:1;padding:12% 22% 13% 21%;line-height:1.6;font-size:1rem;overflow-wrap:break-word}
+.card>*{opacity:0;transform:translateX(var(--dx,50px));transition:opacity .7s,transform .9s cubic-bezier(.2,1.2,.3,1);transition-delay:calc(.35s + var(--i,0)*.13s)}
+[data-pos=l] .card>*{--dx:-60px}.on .card>*{opacity:1;transform:none}
+main{overflow-x:clip}
+#paint{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}#paint path{stroke-width:120;opacity:0}
+#hero>div{position:relative;z-index:0;isolation:isolate}#hero>div::before{content:"";position:absolute;inset:-8% -16%;background:rgba(18,42,96,.55);border-radius:42% 58% 52% 48%/58% 42% 58% 42%;filter:url(#rough);z-index:-1}
+.btn{display:inline-block;font:.9rem 'Special Elite','Courier New',monospace;text-decoration:none;border-radius:30px;padding:9px 18px;color:#3a2a05;background:var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tag{font:.8rem 'Special Elite','Courier New',monospace;letter-spacing:.22em;text-transform:uppercase;color:#a0522d}
+h2{font:700 1.55rem/1.3 var(--pf);margin:.3em 0 .6em;padding:0 .25em 4px;background:linear-gradient(100deg,transparent,rgba(255,205,60,.9) 4%,rgba(255,205,60,.9) 96%,transparent) 0 88%/100% 45% no-repeat}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:16px 0;font:.85rem 'Special Elite','Courier New',monospace}
+.vs b{display:block;font:900 2rem var(--pf)}.vs i{font:italic 1.2rem var(--pf);color:#8a6a1a}
+.vs .L b{color:#c1121f}.vs .P b{color:#0b4fb3}
+.key{border-left:5px solid #b8861b;background:#fff1c2;padding:12px 16px;margin-top:18px;border-radius:4px}
+.box{background:#1d3f7a;color:#fff;padding:16px 18px;border-radius:6px;margin-top:14px}
+ul{padding-left:1.2em}li{margin:.5em 0}
+.vw{border-bottom:2px dotted #b8861b;cursor:help}.vw:hover{background:#ffe9a6}
+button{font:.95rem 'Special Elite','Courier New',monospace;border:0;border-radius:30px;padding:10px 20px;color:#3a2a05;background:var(--gold);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#vb{position:fixed;top:14px;right:14px;z-index:95}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--gold);z-index:96;width:0}
+#cap{position:fixed;left:0;right:0;bottom:0;z-index:20;text-align:center;min-height:2.4em;padding:30px 16px calc(14px + env(safe-area-inset-bottom));font:italic 600 1.35rem 'Cormorant Garamond',Georgia,serif;color:#fff;text-shadow:0 2px 6px #000;background:linear-gradient(transparent,rgba(20,14,6,.72));pointer-events:none}
+#vp{position:fixed;top:0;right:0;height:100%;width:min(27rem,100%);z-index:98;background:#fbf1d6;transform:translateX(105%);transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;border-left:8px solid #b8861b}
+#vp.open{transform:none}#vp header{padding:18px;display:flex;justify-content:space-between;align-items:center}
+#vp h3{font:900 1.5rem var(--pf);margin:0}#q{margin:0 18px 10px;padding:10px 14px;border:2px solid #b8861b;border-radius:30px;font-size:1rem;background:#fff}
+#vl{overflow:auto;padding:0 18px 30px}.w{padding:10px 0;border-bottom:1px dashed #c9b27a}.w b{font:700 1.15rem var(--pf)}.w small{display:block;color:#6b5a3a;font-style:italic}
+.w button{padding:2px 8px;margin-left:8px;font-size:.8rem}
+@media(max-width:860px),(max-height:540px){
+#tb{display:flex}#stage{inset:calc(44px + env(safe-area-inset-top)) 0 auto 0;height:26vh;background:#2a5ca8 url(images/sky.webp) center/cover;border-bottom:5px solid #d4a72c;z-index:6}#stage.big{height:58vh}
+.scene{padding:calc(48px + 32vh) 0 18vh}#hero{padding-top:calc(48px + 58vh)}.frame{width:min(94vw,720px);aspect-ratio:auto;filter:none}.frame::after{display:none}.frame::before{inset:0;border:6px solid #c9a24a;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 40px rgba(150,110,40,.35)}.card{padding:22px 20px;font-size:1rem}[data-pos]{padding-left:0;padding-right:0;justify-content:center}h2{font-size:1.5rem}#cap{font-size:1.1rem}#vb{top:calc(6px + env(safe-area-inset-top));right:8px;padding:6px 12px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.s img,#hero p{animation:none}}
+#tb{display:none;position:fixed;top:0;left:0;right:0;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;align-items:center;z-index:7;background:linear-gradient(#3b2a14,#5a4220);color:#f1dfae;font:900 1rem var(--pf);border-bottom:2px solid #b8861b}#tb i{font:italic 600 .9rem 'Cormorant Garamond',serif;margin:0 .4em;color:#f6e27a}
+body{overflow-x:hidden}body.lock{overflow:hidden}
+.s[style*="opacity: 0;"] img{animation-play-state:paused}
+button:focus-visible,.btn:focus-visible,#q:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:860px),(max-height:540px){.scene:not(#hero){align-items:flex-start;padding-top:calc(52px + 27vh)}#tb{display:block}#cap{top:env(safe-area-inset-top);bottom:auto;right:128px;height:44px;min-height:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-start;text-align:left;font-size:.82rem;line-height:1.15;background:none;z-index:8;text-shadow:0 1px 3px #000}}
+
+/* low-memory PCs: skip the costly wobble filter on the paint swipe only */
+.lite #paint g{filter:none}
+/* ===== text size: grows on big screens / TVs, A- A+ to fine-tune ===== */
+html{font-size:calc(var(--fs,16px)*var(--z,1))}
+@media(min-width:1500px) and (min-height:760px){html{--fs:clamp(16px,1.15vw,30px)}}
+@media(max-width:860px),(max-height:540px){.zb{display:none}}
+/* ===== final touch: animated painted sky, old-paper cards, controls ===== */
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:#2a5ca8}
+#sky i{position:absolute;inset:-5%;will-change:transform;background:url(images/sky.webp) center/cover}
+#sky .bg{animation:kb 45s ease-in-out infinite alternate}
+#sky .cl{background-image:url(images/clouds.webp);opacity:.9;animation:drift 32s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.11) translate(-1.6%,1.2%)}}
+@keyframes drift{from{transform:scale(1.06) translate(-1.8%,.6%)}to{transform:scale(1.06) translate(1.8%,-.6%)}}
+.frame{aspect-ratio:4/5;display:flex;align-items:center;filter:none}
+.frame::after{display:none}.frame::before{display:block;content:"";position:absolute;inset:0;z-index:0;border:0;border-radius:0;box-shadow:none;background:url(images/paper.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 20px 22px rgba(30,16,4,.5));pointer-events:none}
+.card{width:100%;padding:8% 11%;color:#2b1d0e}
+#ctl{position:fixed;top:14px;right:14px;z-index:95;display:flex;gap:8px}#ctl button{position:static}
+#snd[aria-pressed=true]{background:linear-gradient(135deg,#9be37d,#2f8f3a);color:#fff}
+#snd:not([aria-pressed=true]){animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 7px rgba(246,226,122,.55),0 4px 12px rgba(0,0,0,.35)}}
+#vl .sp{padding:2px 8px;margin-left:6px}
+@media(max-width:860px),(max-height:540px){.frame{width:min(94vw,720px);aspect-ratio:auto}.frame::before{filter:drop-shadow(0 12px 14px rgba(30,16,4,.5))}.card{padding:12% 10%}
+#ctl{top:calc(6px + env(safe-area-inset-top));right:8px;gap:6px}#ctl button{padding:6px 10px;font-size:.78rem}#snd .lb{display:none}#cap{right:150px}}
+</style></head><body>
+<div id="sky" aria-hidden="true"><i class="bg"></i><i class="cl"></i></div><div id="bar"></div><svg id="paint" viewBox="0 0 1000 600" preserveAspectRatio="none"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></defs><g filter="url(#rough)" fill="none" stroke-linecap="round"><path d="M-80 140C250 20 520 270 1080 110"/><path d="M1080 440C700 590 400 320 -80 480"/><path d="M-80 300C300 400 650 160 1080 330"/></g></svg><div id="tb"></div><div id="stage"></div>
+<div id="ctl"><button id="zm" class="zb" aria-label="Smaller text">A−</button><button id="zp" class="zb" aria-label="Larger text">A+</button><button id="snd" aria-pressed="false" title="Read the subtitle aloud"><span class="ic">🔇</span><span class="lb"> Narration off</span></button><button id="vb">📖 Vocabulary</button></div>
+<div id="cap"></div>
+<aside id="vp"><header><h3>📖 Vocabulary</h3><button id="vx">✕ Close</button></header><input id="q" placeholder="Search a word…"><div id="vl"></div></aside>
+
+<main>
+<section class="scene" id="hero" data-hero data-l="big_ben" data-r="eiffel" data-cap="Two great capitals. One big comparison.">
+<div><h1>London<i>versus</i>Paris</h1><p>Contrast and Comparison · Scroll down ↓</p></div></section>
+
+<section class="scene" data-l="pound" data-r="euro" data-cap="Paris is easier on your wallet, but London wins at the supermarket." data-pos="l"><div class="frame"><div class="card">
+<div class="tag">Paragraph 1</div><h2>Cost of Living &amp; Everyday Expenses</h2>
+<p>Both London and Paris are among Europe's most expensive cities, yet they differ depending on what you are buying. Overall, London has a noticeably higher cost of living—largely driven by expensive housing, rent, and daily commuting—making Paris the smarter, more budget-friendly choice for travelers who want to save on utility bills and public transit. However, there is an important exception: everyday supermarket groceries and basic retail consumer goods are actually cheaper in London than in Paris.</p>
+<div class="key"><b>Key Takeaway:</b> Paris is cheaper for getting around and staying comfortably on a budget, while London gives you better prices at the grocery store.</div></div></div></section>
+
+<section class="scene" data-l="museum" data-r="louvre" data-cap="London has more museums and libraries; Paris has the legendary art." data-pos="r"><div class="frame"><div class="card">
+<div class="tag">Paragraph 2 · Part A</div><h2>Culture &amp; Entertainment</h2>
+<div class="vs"><div class="L"><b>380</b>public libraries</div><i>vs</i><div class="P"><b>69</b>public libraries</div><div class="L"><b>240</b>museums</div><i>vs</i><div class="P"><b>153</b>museums</div></div>
+<p>When it comes to leisure, arts, and cultural enrichment, London holds a clear advantage in sheer scale and accessibility. The British capital boasts an impressive 380 public libraries and 240 museums—many of which offer free entry to permanent collections—easily outnumbering Paris's 69 libraries and 153 museums. Beyond its vast network of galleries, theaters, and historic concert halls, London provides endless entertainment options for visitors of every age and interest. While Paris is globally celebrated for its artistic heritage, iconic art institutions, and café culture, London simply offers a larger volume of public cultural venues to explore.</p></div></div></section>
+
+<section class="scene" data-l="arsenal" data-r="psg" data-cap="Six big clubs in London. One giant club in Paris." data-pos="l"><div class="frame"><div class="card">
+<div class="tag">Paragraph 2 · Part B</div><h2>Football Rivalry</h2>
+<div class="vs"><div class="L"><b>6</b>Premier League clubs</div><i>vs</i><div class="P"><b>1</b>dominant club: PSG</div></div>
+<p>For football fans, London is a massive sporting hub with six major clubs competing in the top-flight Premier League (including Arsenal, Chelsea, and Tottenham Hotspur), giving fans countless local derbies and matches to attend. In contrast, Paris's football identity revolves around a single dominant powerhouse club: Paris Saint-Germain (PSG).</p></div></div></section>
+
+<section class="scene" data-l="arsenal" data-r="psg_win" data-cap="Paris crowned European champions after a penalty shootout." data-pos="r"><div class="frame"><div class="card">
+<div class="tag">Match Report</div><h2>2026 UEFA Champions League Final: PSG vs. Arsenal</h2>
+<div class="vs"><div class="L"><b>1</b>Arsenal</div><i>1–1 · pens 4–3</i><div class="P"><b>1</b>PSG</div></div>
+<div class="box">In the 2026 UEFA Champions League Final in Budapest, Kai Havertz scored early for Arsenal before Ousmane Dembélé equalized from the penalty spot to make it 1–1. After neither team could score again in regular or extra time, the match went to a tense penalty shootout. PSG defeated Arsenal 4–3 on penalties after Gabriel missed Arsenal's final spot-kick, crowning Paris European champions.</div><p style="text-align:center;margin:14px 0 0"><a class="btn" id="hl" target="_blank" rel="noopener">▶ Watch the short highlights</a></p></div></div></section>
+
+<section class="scene" data-l="heathrow" data-r="cdg" data-cap="Airports and taxis: London is bigger." data-pos="c"><div class="frame"><div class="card">
+<div class="tag">Paragraphs 3 &amp; 4 · Part A</div><h2>Transportation: Airports &amp; Taxis</h2>
+<div class="vs"><div class="L"><b>6</b>airports</div><i>vs</i><div class="P"><b>3</b>airports</div><div class="L"><b>22,500</b>black cabs</div><i>vs</i><div class="P"><b>17,000</b>taxis</div></div>
+<p>London operates one of the largest transport networks in the world. It serves international travelers through six major airports (Heathrow, Gatwick, Stansted, Luton, London City, and Southend), maintains roughly 22,500 registered black cabs, and runs twice as many bus and train lines as Paris. On the other hand, Paris has three international airports (Charles de Gaulle, Orly, and Beauvais) and 17,000 taxis, but it makes up for smaller numbers with efficiency.</p></div></div></section>
+
+<section class="scene" data-l="bus" data-r="metro,tram" data-cap="London offers bigger capacity; Paris offers compact, evenly spaced transit." data-pos="l"><div class="frame"><div class="card">
+<div class="tag">Paragraphs 3 &amp; 4 · Part B</div><h2>Transportation: Metro, Trams &amp; Buses</h2>
+<p>The Paris Métro has more stations spaced evenly throughout the city so you never have to walk far, and Paris is rapidly expanding its clean, modern tramway system. London, meanwhile, runs twice as many bus and train lines.</p>
+<div class="key"><b>Key Takeaway:</b> London offers bigger capacity and more global flight connections, while Paris offers compact, evenly spaced underground transit.</div></div></div></section>
+
+<section class="scene" data-l="eye" data-r="eiffel" data-cap="London is #2 in the world for visitors, Paris is #3." data-pos="r"><div class="frame"><div class="card">
+<div class="tag">Paragraph 5</div><h2>Global Tourism Popularity &amp; Spending</h2>
+<div class="vs"><div class="L"><b>2nd</b>London</div><i>vs</i><div class="P"><b>3rd</b>Paris</div></div>
+<p>Choosing between London and Paris for a holiday is tough because both are global tourism giants. According to MasterCard's global destination rankings, London ranked 2nd in the world for international visitors (trailing only Bangkok), while Paris ranked closely behind at 3rd. Furthermore, tourists tend to spend more money per trip in London, giving the British capital higher overall tourism revenue.</p></div></div></section>
+
+<section class="scene" data-l="big_ben" data-r="eiffel" data-cap="Paris in 3 to 4 days. London in 4 to 5." data-pos="c"><div class="frame"><div class="card">
+<div class="tag">Paragraph 6</div><h2>Ideal Trip Duration &amp; Travel Budgeting</h2>
+<div class="vs"><div class="L"><b>4–5</b>days in London</div><i>vs</i><div class="P"><b>3–4</b>days in Paris</div></div>
+<p>Because both cities are packed with world-famous sights, almost any vacation feels too short to see everything. However, your wallet determines how long you can stay. Because Paris is less expensive day-to-day, budget-conscious travelers can stretch their money further there. As a practical rule of thumb, 3 to 4 days is enough to cover Paris's major highlights, while you should plan 4 to 5 days to explore London properly without rushing.</p></div></div></section>
+
+<section class="scene" data-l="big_ben,eye,warner" data-r="eiffel,louvre,versailles,disney" data-cap="Icons of romance and history in Paris. Landmarks and family fun in London." data-pos="l"><div class="frame"><div class="card">
+<div class="tag">Paragraph 7 · Part A</div><h2>Top Attractions</h2>
+<p><b>Paris</b> shines with romantic and historical icons like the Eiffel Tower, the Louvre Museum, the Palace of Versailles, and Disneyland Paris.</p>
+<p><b>London</b> counters with iconic landmarks and family entertainment such as Big Ben, the London Eye, and the Warner Bros. Studio (Harry Potter tour).</p></div></div></section>
+
+<section class="scene" data-l="bus" data-r="metro" data-cap="Polite people, different social styles, and a few things to watch out for." data-pos="r"><div class="frame"><div class="card">
+<div class="tag">Paragraph 7 · Part B</div><h2>Local Personality &amp; Street Safety</h2>
+<ul><li><b>Local Personality:</b> People in both cities are generally polite and welcoming, though the social culture feels different. In Paris, locals can be protective of French etiquette, yet once you break the ice, it is easier to make friendly connections. In London, locals often socialize in tight-knit friend groups ("cliques"), which can make casual conversation with strangers feel a bit harder.</li>
+<li><b>Safety Tip:</b> Both cities are calm and safe overall, though visitors in crowded tourist zones should stay alert for pickpockets and aggressive street charity solicitors ("chuggers").</li></ul></div></div></section>
+
+<section class="scene" data-l="hyde" data-r="champs" data-cap="London glows in autumn. Paris shines in summer." data-pos="l"><div class="frame"><div class="card">
+<div class="tag">Paragraph 8</div><h2>Weather &amp; Best Season to Visit</h2>
+<div class="vs"><div class="L"><b>Autumn</b>best in London</div><i>vs</i><div class="P"><b>Jun–Aug</b>best in Paris</div></div>
+<p>London's mild maritime climate means you can visit comfortably at any time of the year, though autumn is considered the sweet spot—temperatures are crisp and pleasant, and the city comes alive with British cultural events and festivals. Paris, by contrast, is at its very best during the summer months (June to August), when warm, sunny weather and long daylight hours let you enjoy outdoor cafés and riverside walks late into the evening.</p></div></div></section>
+
+<section class="scene" id="end" data-l="big_ben" data-r="eiffel" data-cap="No single winner. The best city is the one that fits you." data-pos="c"><div class="frame"><div class="card">
+<div class="tag">Paragraph 9</div><h2>Final Conclusion</h2>
+<p>There is no single "winner" between London and Paris. Each city excels in different areas—whether you prioritize London's massive museum scene, football culture, and flight connections, or Paris's affordability, walkable metro, and summer charm. Ultimately, the better city depends entirely on your budget, interests, and personal values.</p>
+<p style="text-align:center"><button id="v2">📖 Open Vocabulary</button> <button onclick="scrollTo(0,0)">↑ Start again</button></p></div></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),main=$('main'),stage=$('#stage'),cap=$('#cap'),secs=[...document.querySelectorAll('.scene')];
+const N={big_ben:'Big Ben',eye:'London Eye',museum:'British Museum',bus:'London bus',heathrow:'Heathrow Airport',arsenal:'Arsenal',hyde:'Hyde Park',warner:'Warner Bros. Studio',pound:'Pound notes',eiffel:'Eiffel Tower',louvre:'Louvre Pyramid',champs:'Champs-Élysées',versailles:'Versailles',disney:'Disneyland Paris',metro:'Paris Métro',tram:'Paris tram',cdg:'Charles de Gaulle Airport',psg:'PSG',psg_win:'PSG champions',euro:'Euro coins'};
+const LON='big_ben eye museum bus heathrow arsenal hyde warner pound'.split(' '),ST={};
+Object.keys(N).forEach((id,j)=>{const d=document.createElement('div');d.className='s';d.innerHTML=`<img decoding="async" src="images/${id}.webp" alt="${N[id]}" style="animation-delay:-${j*.7}s">`;stage.append(d);ST[id]={el:d,img:d.firstChild,L:LON.includes(id),a:1}});
+
+let cur=-1,tm;
+const PP=[...document.querySelectorAll('#paint path')],COL=['#f6c945','#e8573f','#2f6fd0','#fff3b0','#4aa89a','#e58cb0'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(i){if(RM)return;const p=PP[i%3],l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.stroke=COL[i%6];p.style.opacity=.6;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1),opacity 2.6s 1.4s';p.style.strokeDashoffset=0;p.style.opacity=0}
+$('#hl').href='https://www.youtube.com/results?search_query=PSG+vs+Arsenal+Champions+League+final+2026+highlights';
+document.querySelectorAll('.card').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--i',i)));
+function go(i){cur=i;const d=secs[i].dataset,mob=innerWidth<=860||innerHeight<=540,hero=d.hero!=null;
+ stage.classList.toggle('big',mob&&hero);
+ const W=stage.clientWidth,H=mob?innerHeight*(hero?.58:.26):innerHeight,L=(d.l||'').split(','),R=(d.r||'').split(','),P={};
+ if(hero&&i==0||hero&&i==secs.length-1){P[L[0]]=[W*(mob?.27:.22),H*(mob?.5:.46),W*(mob?.44:.26),H*(mob?.9:.78),-4];P[R[0]]=[W*(mob?.73:.78),H*(mob?.5:.46),W*(mob?.44:.26),H*(mob?.9:.78),4]}
+ else{const gw=W/2,pos=d.pos||'c',cw=Math.min(43.75*parseFloat(getComputedStyle(document.documentElement).fontSize),W*.5,innerHeight*.827),pad=W*.03;let Z=[];
+  if(!mob){if(pos=='c'){const g=(W-cw)/2;Z=[[0,g],[W-g,W]]}else{const a=pos=='l'?pad+cw+W*.025:0,b=pos=='l'?W:W-pad-cw-W*.025,m=(a+b)/2;Z=[[a,m],[m,b]]}}
+  [[L,0],[R,1]].forEach(([ids,sd])=>ids.forEach((id,k)=>{const n=ids.length;let x,y,bw,bh;
+   if(mob){bw=gw/n*.92;bh=H*.88;x=sd*gw+(k+.5)*gw/n;y=H/2}else{const z=Z[sd],zw=z[1]-z[0];bw=zw*.9;bh=H*.76/n*.96;x=z[0]+zw/2+(k%2?1:-1)*zw*.05;y=H*.09+(k+.5)*H*.76/n+(k%2?1:-1)*H*.015}
+   P[id]=[x,y,bw,bh,(k+sd)%2?5:-5]}))}
+ Object.entries(ST).forEach(([id,s],j)=>{const p=P[id];let tx,ty,sc,r,o;
+  if(p){sc=Math.min(p[2]/300,p[3]/(300*s.a));tx=p[0]-150;ty=p[1]-150*s.a;r=p[4];o=1}
+  else{tx=(s.L?-W*.5:W*1.1)-150;ty=H/2-150*s.a;sc=.5;r=s.L?-30:30;o=0}
+  s.el.style.transitionDelay=(p?(j%5)*.06:0)+'s';s.el.style.transform=`translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`;s.el.style.opacity=o});
+ readCap();paint(i);clearInterval(tm);const t=d.cap;let k=0;cap.textContent='';if(RM)cap.textContent=t;else tm=setInterval(()=>{cap.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(tm)},24)}
+
+const bar=$('#bar');
+function tick(){const vh=innerHeight;let act=0;
+ secs.forEach((s,i)=>{const r=s.getBoundingClientRect();s.classList.toggle('on',r.top<vh*.7&&r.bottom>vh*.2);if(r.top<=vh*.5&&r.bottom>vh*.5)act=i});
+ if(act!==cur)go(act);bar.style.width=scrollY/(document.body.scrollHeight-vh)*100+'%'}
+let rq=0,rt;addEventListener('scroll',()=>{rq||(rq=requestAnimationFrame(()=>{rq=0;tick()}))},{passive:true});addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>cur>=0&&go(cur),120)});
+if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))document.documentElement.classList.add('lite');
+Promise.all(Object.values(ST).map(s=>s.img.decode().catch(()=>0))).then(()=>{Object.values(ST).forEach(s=>s.a=s.img.naturalHeight/s.img.naturalWidth||1);tick()});
+
+/* ---------- Vocabulary ---------- */
+const V=[
+['budget-friendly','not costly; good for people who want to save money','Paris is a budget-friendly choice.'],
+['commuting','travelling regularly between home and work or school','Daily commuting is expensive in London.'],
+['consumer goods','products people buy for everyday use','Consumer goods are cheaper in London.'],
+['enrichment','something that makes your life or knowledge richer','Museums give cultural enrichment.'],
+['accessibility','how easy it is to reach or use something','The museums have great accessibility.'],
+['historic','important in history','London has historic concert halls.'],
+['rivalry','strong competition between two teams or places','The football rivalry is famous.'],
+['derbies','matches between teams from the same city or area','London has many local derbies.'],
+['powerhouse','a very strong and successful organisation','PSG is a football powerhouse.'],
+['equalized','scored to make the score level','Dembélé equalized from the spot.'],
+['penalty shootout','a way to decide a drawn match using penalty kicks','The final ended in a penalty shootout.'],
+['spot-kick','another name for a penalty kick','Gabriel missed the final spot-kick.'],
+['crowning','officially making someone the winner or champion','The win was crowning Paris champions.'],
+['capacity','the amount that something can hold or carry','London has bigger transport capacity.'],
+['efficiency','working well without wasting time or effort','Paris makes up for it with efficiency.'],
+['tramway','a system of trams running on rails in a city','Paris is expanding its tramway.'],
+['destination','a place people travel to','Paris is a top tourist destination.'],
+['revenue','money earned by a business or country','Tourism brings high revenue.'],
+['stretch their money','make money last longer','Travelers can stretch their money in Paris.'],
+['rule of thumb','a simple guide that is usually true','As a rule of thumb, plan 4 to 5 days.'],
+['highlights','the best or most important parts','See the highlights of the city.'],
+['etiquette','polite rules of behaviour in a society','French etiquette is important.'],
+['break the ice','to start a friendly conversation with strangers','A smile helps to break the ice.'],
+['cliques','small, close groups of friends that keep others out','Londoners can form cliques.'],
+['pickpockets','thieves who steal from pockets and bags in crowds','Watch out for pickpockets.'],
+['solicitors','people who ask for money or support','Street charity solicitors can be pushy.'],
+['chuggers','charity fundraisers who stop people on the street (slang)','Chuggers often approach tourists.'],
+['maritime climate','mild weather caused by being near the sea','London has a maritime climate.'],
+['sweet spot','the best point or time for something','Autumn is the sweet spot.'],
+['crisp','cool, fresh and dry (about weather)','The autumn air is crisp.'],
+['riverside','next to a river','We enjoyed riverside walks.'],
+['affordability','how cheap something is for most people','Paris is known for affordability.'],
+['prioritize','to treat as more important than other things','Prioritize your budget first.']];
+const vl=$('#vl'),q=$('#q'),vp=$('#vp');
+function render(){const t=q.value.toLowerCase();vl.innerHTML=V.filter(v=>v[0].includes(t)||v[1].includes(t)).map(v=>`<div class="w"><b>${v[0]}</b><button class="sp" data-w="${v[0]}" aria-label="Hear ${v[0]}">🔊</button><button class="sp" data-w="${v[0]}" data-slow="1" aria-label="Hear ${v[0]} slowly">🐢</button><div>${v[1]}</div><small>“${v[2]}”</small></div>`).join('')||'<p>No word found.</p>'}
+function openV(w){vp.classList.add('open');document.body.classList.add('lock');q.value=w||'';render()}
+q.oninput=render;$('#vb').onclick=$('#v2').onclick=()=>openV();$('#vx').onclick=()=>{vp.classList.remove('open');document.body.classList.remove('lock')};
+addEventListener('keydown',e=>e.key=='Escape'&&$('#vx').click());
+V.forEach(v=>{const k=v[0].toLowerCase(),tw=document.createTreeWalker(main,4);let n;
+ while(n=tw.nextNode()){const p=n.parentElement;if(!p.closest('.card')||p.closest('.vw')||p.closest('.tag,h2,button'))continue;const i=n.data.toLowerCase().indexOf(k);if(i<0)continue;
+  const m=n.splitText(i);m.splitText(k.length);const s=document.createElement('span');s.className='vw';s.dataset.w=v[0];m.replaceWith(s);s.append(m);break}});
+main.addEventListener('click',e=>{const s=e.target.closest('.vw');if(s){openV(s.dataset.w);if(SND.on)say(s.dataset.w,.85)}});
+render();
+/* ---------- Sound: reads ONLY the bottom subtitle, and vocabulary words ---------- */
+const TTS='speechSynthesis' in window,SND={on:false,v:null,t:0};
+function pickVoice(){const vs=speechSynthesis.getVoices(),gb=vs.filter(v=>/^en[-_]GB/i.test(v.lang));SND.v=gb.find(v=>/google|natural|online|daniel|serena/i.test(v.name))||gb[0]||vs.find(v=>/^en/i.test(v.lang))||null}
+function say(text,rate){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';if(SND.v)u.voice=SND.v;u.rate=rate||.92;speechSynthesis.speak(u)}
+function readCap(){clearTimeout(SND.t);if(!TTS||!SND.on)return;speechSynthesis.cancel();SND.t=setTimeout(()=>say(secs[cur].dataset.cap),500)}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;
+ $('#snd').onclick=()=>{SND.on=!SND.on;const b=$('#snd');b.setAttribute('aria-pressed',SND.on);b.querySelector('.ic').textContent=SND.on?'🔊':'🔇';b.querySelector('.lb').textContent=SND.on?' Narration on':' Narration off';
+  clearTimeout(SND.t);if(SND.on)say(secs[Math.max(cur,0)].dataset.cap);else speechSynthesis.cancel()};
+ addEventListener('pagehide',()=>speechSynthesis.cancel())}else $('#snd').hidden=true;
+vl.addEventListener('click',e=>{const b=e.target.closest('.sp');if(b)say(b.dataset.w,b.dataset.slow?.5:.85)});
+
+/* ---------- Text size buttons ---------- */
+let Z=1;try{Z=+localStorage.getItem('lvpZ')||1}catch(e){}
+function setZ(z){Z=Math.min(1.75,Math.max(.8,Math.round(z*100)/100));document.documentElement.style.setProperty('--z',Z);try{localStorage.setItem('lvpZ',Z)}catch(e){}cur>=0&&go(cur)}
+$('#zp').onclick=()=>setZ(Z+.15);$('#zm').onclick=()=>setZ(Z-.15);document.documentElement.style.setProperty('--z',Z);
+</script></body></html>
