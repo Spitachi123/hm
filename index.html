@@ -161,7 +161,7 @@ let cur=-1,tm;
 const PP=[...document.querySelectorAll('#paint path')],COL=['#f6c945','#e8573f','#2f6fd0','#fff3b0','#4aa89a','#e58cb0'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paint(i){if(RM)return;const p=PP[i%3],l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.stroke=COL[i%6];p.style.opacity=.6;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1),opacity 2.6s 1.4s';p.style.strokeDashoffset=0;p.style.opacity=0}
-$('#hl').href='https://www.youtube.com/results?search_query=PSG+vs+Arsenal+Champions+League+final+2026+highlights';
+$('#hl').href='https://www.youtube.com/watch?v=DfkiyhEF_vY';
 document.querySelectorAll('.card').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--i',i)));
 function go(i){cur=i;const d=secs[i].dataset,mob=innerWidth<=860||innerHeight<=540,hero=d.hero!=null;
  stage.classList.toggle('big',mob&&hero);
